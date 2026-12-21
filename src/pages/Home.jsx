@@ -6,6 +6,7 @@ import { useSlots } from '../hooks/useSlots';
 import { STATUS_COLORS } from '../data/slots';
 import { faq } from '../data/faq';
 import { faqSchema } from '../lib/structuredData';
+import ChristmasGreeting from '../holiday/ChristmasGreeting';
 
 export default function Home() {
   const { slots } = useSlots();
@@ -77,6 +78,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <ChristmasGreeting />
 
       {/* ── About ────────────────────────────────────────────────── */}
       <section className="py-20 px-6">
