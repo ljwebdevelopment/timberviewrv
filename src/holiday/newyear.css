@@ -1,0 +1,108 @@
+/* ── New Year 2027 greeting (bar, card, fireworks) ────────────────────────
+   Everything seasonal lives in src/holiday/. Switch it off in config.js.   */
+
+.ny-bar, .ny-section {
+  --ny-evergreen: #16301a;
+  --ny-forest:    #1e3d1a;
+  --ny-gold:      #e0b24f;
+  --ny-cream:     #faf7f2;
+}
+
+/* ── Announcement bar ───────────────────────────────────────────────────── */
+.ny-bar {
+  position: relative;
+  z-index: 51;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 2.75rem;
+  background: var(--ny-evergreen);
+  color: var(--ny-cream);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-align: center;
+  border-bottom: 2px solid var(--ny-gold);
+}
+.ny-bar__text { margin: 0; letter-spacing: 0.01em; }
+.ny-bar__phone { color: var(--ny-gold); font-weight: 700; }
+.ny-bar__phone:hover,
+.ny-bar__phone:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+
+.ny-bar__close {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  color: rgba(250, 247, 242, 0.8);
+  transition: background-color 0.15s, color 0.15s;
+}
+.ny-bar__close:hover { background: rgba(250, 247, 242, 0.12); color: #fff; }
+.ny-bar__close:focus-visible { outline: 2px solid var(--ny-gold); outline-offset: 1px; }
+
+/* ── Greeting card ──────────────────────────────────────────────────────── */
+.ny-section {
+  padding: 4rem 1.25rem;
+  background: linear-gradient(180deg, var(--ny-evergreen), var(--ny-forest));
+}
+.ny-card {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 3rem 2.75rem;
+  text-align: center;
+  background: var(--ny-cream);
+  border-radius: 1rem;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55),
+              inset 0 0 0 7px var(--ny-cream),
+              inset 0 0 0 8px rgba(224, 178, 79, 0.7);
+}
+.ny-heading {
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--ny-forest);
+  margin: 0;
+  text-wrap: balance;
+}
+.ny-rule { width: 4.5rem; height: 2px; margin: 1.25rem auto; background: var(--ny-gold); }
+.ny-text {
+  max-width: 34rem;
+  margin: 0 auto 1.75rem;
+  color: #4a3a2c;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.ny-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 0.5rem;
+  background: var(--ny-forest);
+  color: #fff;
+  font-weight: 700;
+  transition: background-color 0.15s;
+}
+.ny-call:hover { background: #2d5a27; }
+.ny-call:focus-visible { outline: 3px solid var(--ny-gold); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .ny-bar { font-size: 0.8125rem; padding-left: 1rem; padding-right: 2.5rem; }
+  .ny-section { padding: 2.75rem 1rem; }
+  .ny-card { padding: 2.25rem 1.5rem; }
+}
+
+/* ── Fireworks canvas: above the page, below the header and menu (z 50) ─── */
+.ny-fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+  pointer-events: none;
+}

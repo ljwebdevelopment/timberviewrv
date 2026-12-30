@@ -1,23 +1,24 @@
-// ─── Christmas 2026 greeting: the one switch ───────────────────────────────
+// ─── New Year 2027 greeting: the one on/off switch ─────────────────────────
 //
-// Controls BOTH the homepage announcement bar and the greeting section.
-//   • Set ENABLED = false to turn everything off immediately.
-//   • Otherwise it hides itself automatically once SHOW_UNTIL has passed
-//     (the end of Jan 6, 2027, in the visitor's local time).
-//   • Add ?christmas to the URL to preview it at any time of year.
+// Controls the homepage top bar, the greeting card AND the fireworks.
+//
+//   >>> To turn everything off, change true to false: <<<
+export const ENABLED = true;
+//
+// It also turns itself off once January 7, 2027 is over in US Central time
+// (midnight CST = 06:00 UTC), whatever time zone the visitor is in.
+export const HIDE_AFTER = new Date('2027-01-08T00:00:00-06:00');
+//
+// Preview: add ?newyear to the homepage URL to see the greeting at any time
+// and replay the fireworks on every page load.
 //
 // To retire it for good: delete this folder (src/holiday) and remove the
-// two lines that import from it in src/App.jsx and src/pages/Home.jsx.
-export const ENABLED = true;
-export const SHOW_UNTIL = new Date(2027, 0, 7, 0, 0, 0); // hidden from Jan 7, 2027
+// lines that use it in src/App.jsx and src/pages/Home.jsx.
 
-export function christmasActive(now = new Date()) {
-  if (typeof window !== 'undefined' &&
-      new URLSearchParams(window.location.search).has('christmas')) return true;
-  return ENABLED && now < SHOW_UNTIL;
+export function isPreview() {
+  return new URLSearchParams(window.location.search).has('newyear');
 }
 
-export function prefersReducedMotion() {
-  return typeof window !== 'undefined' && !!window.matchMedia &&
-         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+export function newYearActive() {
+  return isPreview() || (ENABLED && Date.now() < HIDE_AFTER.getTime());
 }
